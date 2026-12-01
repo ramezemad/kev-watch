@@ -4,19 +4,12 @@ import { BrowserRouter } from "react-router-dom";
 import Dashboard from "../Dashboard";
 import { AuthProvider } from "../../context/AuthContext";
 import * as api from "../../api/api";
+import { createSession } from "../../auth/session";
 
 vi.mock("../../api/api");
 
 const renderWithProviders = (component, { user = "testuser" } = {}) => {
-  global.localStorage = {
-    getItem: vi.fn(() =>
-      user ? JSON.stringify({ username: user }) : null
-    ),
-    setItem: vi.fn(),
-    removeItem: vi.fn(),
-    clear: vi.fn(),
-  };
-
+  if (user) createSession(user);
   return render(
     <BrowserRouter>
       <AuthProvider>{component}</AuthProvider>
