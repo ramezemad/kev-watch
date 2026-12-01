@@ -72,7 +72,7 @@ describe('App Integration Tests', () => {
   it('shows navbar with correct links based on authentication state', () => {
     renderApp(['/']);
 
-    expect(screen.getByText('Orthoplex')).toBeInTheDocument();
+    expect(screen.getByText('KEV Watch')).toBeInTheDocument();
     expect(screen.getByText('Login')).toBeInTheDocument();
   });
 

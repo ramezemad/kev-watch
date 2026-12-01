@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="KEV Watch">
+  <path d="M32 4 8 13v17c0 15 10.2 26.7 24 30 13.8-3.3 24-15 24-30V13L32 4Z" fill="#0f766e"/>
+  <path d="M32 10 14 17v13c0 11.7 7.7 21 18 24 10.3-3 18-12.3 18-24V17l-18-7Z" fill="#0b1f33"/>
+  <circle cx="32" cy="31" r="9" fill="none" stroke="#5eead4" stroke-width="4"/>
+  <circle cx="32" cy="31" r="3" fill="#5eead4"/>
+</svg>

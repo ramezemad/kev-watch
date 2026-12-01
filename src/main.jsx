@@ -14,14 +14,3 @@ ReactDOM.createRoot(document.getElementById("root")).render(
     </BrowserRouter>
   </React.StrictMode>
 );
-
-const setFavicon = (href) => {
-  const link = document.querySelector("link[rel='icon']");
-  link.href = href;
-};
-
-setFavicon("/favicon-loading.ico");
-
-window.addEventListener("load", () => {
-  setFavicon("/favicon.ico");
-});
