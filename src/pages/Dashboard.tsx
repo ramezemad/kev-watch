@@ -121,7 +121,7 @@ export default function Dashboard() {
                   <XAxis dataKey="label" stroke={AXIS} fontSize={12} />
                   <YAxis stroke={AXIS} fontSize={12} allowDecimals={false} />
                   <Tooltip contentStyle={tooltipStyle} cursor={{ fill: "rgba(255,255,255,0.04)" }} />
-                  <Bar dataKey="count" name="Added" fill={ACCENT} radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="count" name="Added" fill={ACCENT} radius={[4, 4, 0, 0]} isAnimationActive={false} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -134,7 +134,7 @@ export default function Dashboard() {
                   <XAxis type="number" stroke={AXIS} fontSize={12} allowDecimals={false} />
                   <YAxis type="category" dataKey="name" stroke={AXIS} fontSize={12} width={90} />
                   <Tooltip contentStyle={tooltipStyle} cursor={{ fill: "rgba(255,255,255,0.04)" }} />
-                  <Bar dataKey="count" name="Vulnerabilities" fill={ACCENT} radius={[0, 4, 4, 0]} />
+                  <Bar dataKey="count" name="Vulnerabilities" fill={ACCENT} radius={[0, 4, 4, 0]} isAnimationActive={false} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -201,7 +201,7 @@ export default function Dashboard() {
                       const href = nvdUrl(v.cveID);
                       return (
                         <tr key={v.cveID}>
-                          <td className="mono">
+                          <td className="mono nowrap">
                             {href ? (
                               <a href={href} target="_blank" rel="noopener noreferrer">{v.cveID}</a>
                             ) : (
