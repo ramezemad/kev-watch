@@ -5,6 +5,8 @@
 
 KEV Watch is a React and TypeScript dashboard for CISA's [Known Exploited Vulnerabilities](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) (KEV) catalog: the vulnerabilities that attackers are confirmed to be exploiting right now. It shows what was added recently, which vendors and weakness types dominate, and which entries are linked to ransomware.
 
+**Live demo: [kev-watch-two.vercel.app](https://kev-watch-two.vercel.app)**
+
 The project is also a study in building a frontend with a security mindset: careful password handling, session expiry, brute-force protection, breached-password checks, validation of untrusted data, and a strict Content Security Policy, all covered by tests.
 
 ![Dashboard](docs/dashboard.png)
