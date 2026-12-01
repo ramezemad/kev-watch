@@ -1,8 +1,8 @@
-export default function Loader() {
+export default function Loader({ label = "Loading..." }) {
   return (
-    <div style={{ textAlign: "center", marginTop: "5rem" }}>
-      <img src="/assets/orthoplex-logo.png" style={{ width: "120px" }} alt="Loading Orthoplex" />
-      <p>Loading...</p>
+    <div className="loader" role="status" aria-live="polite">
+      <div className="loader-spinner" aria-hidden="true" />
+      <p>{label}</p>
     </div>
   );
 }

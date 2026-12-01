@@ -16,7 +16,7 @@ export default function App() {
     <>
       <Navbar />
 
-      <div className="page-overlay">
+      <main className="page">
         <Routes>
           <Route path="/" element={<Login />} />
           <Route path="/login" element={<Login />} />
@@ -33,7 +33,7 @@ export default function App() {
 
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
-      </div>
+      </main>
     </>
   );
 }
