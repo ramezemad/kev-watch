@@ -5,6 +5,7 @@ import { renderWithProviders } from "../test/utils";
 import * as api from "../api/api";
 
 vi.mock("../api/api");
+vi.mock("../lib/pwnedPasswords", () => ({ pwnedPasswordCount: vi.fn().mockResolvedValue(0) }));
 
 const PASSWORD = "tidal-lantern-orbit-42";
 
