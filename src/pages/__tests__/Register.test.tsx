@@ -1,10 +1,13 @@
-import { describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, screen } from "@testing-library/react";
 import { Route, Routes } from "react-router-dom";
 import Register from "../Register";
 import Login from "../Login";
 import { renderWithProviders } from "../../test/utils";
 import { USERS_KEY } from "../../auth/userStore";
+import { pwnedPasswordCount } from "../../lib/pwnedPasswords";
+
+vi.mock("../../lib/pwnedPasswords");
 
 const PASSWORD = "tidal-lantern-orbit-42";
 
@@ -26,6 +29,10 @@ function fill(values: Record<string, string>) {
 }
 
 describe("Register", () => {
+  beforeEach(() => {
+    vi.mocked(pwnedPasswordCount).mockResolvedValue(0);
+  });
+
   it("shows field errors inline instead of using alert()", () => {
     renderRegister();
     fill({ Username: "ab", Email: "nope", Password: "short", "Confirm password": "other" });
@@ -39,5 +46,20 @@ describe("Register", () => {
     fill({ Username: "ramez", Email: "r@example.com", Password: PASSWORD, "Confirm password": PASSWORD });
     expect(await screen.findByText("Account created. Sign in to continue.")).toBeInTheDocument();
     expect(localStorage.getItem(USERS_KEY)).not.toContain(PASSWORD);
+  });
+
+  it("blocks a password found in known breaches", async () => {
+    vi.mocked(pwnedPasswordCount).mockResolvedValue(52_256);
+    renderRegister();
+    fill({ Username: "ramez", Email: "r@example.com", Password: PASSWORD, "Confirm password": PASSWORD });
+    expect(await screen.findByText(/appeared in 52,256 known data breaches/)).toBeInTheDocument();
+    expect(localStorage.getItem(USERS_KEY)).toBeNull();
+  });
+
+  it("still registers when the breach check is unavailable", async () => {
+    vi.mocked(pwnedPasswordCount).mockResolvedValue(null);
+    renderRegister();
+    fill({ Username: "ramez", Email: "r@example.com", Password: PASSWORD, "Confirm password": PASSWORD });
+    expect(await screen.findByText("Account created. Sign in to continue.")).toBeInTheDocument();
   });
 });

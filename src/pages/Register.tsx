@@ -9,6 +9,7 @@ import {
   type RegistrationInput,
 } from "../auth/validation";
 import Field from "../components/Field";
+import { pwnedPasswordCount } from "../lib/pwnedPasswords";
 
 const EMPTY_FORM: RegistrationInput = { username: "", email: "", password: "", confirmPassword: "" };
 
@@ -36,6 +37,13 @@ export default function Register() {
 
     setSubmitting(true);
     try {
+      const breaches = await pwnedPasswordCount(form.password);
+      if (breaches) {
+        setFieldErrors({
+          password: `This password has appeared in ${breaches.toLocaleString("en-US")} known data breaches. Choose a different one.`,
+        });
+        return;
+      }
       await register(form);
       navigate("/", { replace: true, state: { registered: true } });
     } catch (err) {
@@ -95,7 +103,7 @@ export default function Register() {
         />
 
         <button type="submit" className="btn" disabled={submitting}>
-          {submitting ? "Creating account..." : "Create account"}
+          {submitting ? "Checking..." : "Create account"}
         </button>
       </form>
 
