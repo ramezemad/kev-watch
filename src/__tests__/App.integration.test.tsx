@@ -2,9 +2,9 @@ import { describe, expect, it, vi } from "vitest";
 import { fireEvent, screen } from "@testing-library/react";
 import App from "../App";
 import { renderWithProviders } from "../test/utils";
-import * as api from "../api/api";
+import { fetchKevCatalog } from "../api/kev";
 
-vi.mock("../api/api");
+vi.mock("../api/kev");
 vi.mock("../lib/pwnedPasswords", () => ({ pwnedPasswordCount: vi.fn().mockResolvedValue(0) }));
 
 const PASSWORD = "tidal-lantern-orbit-42";
@@ -16,7 +16,7 @@ describe("App", () => {
   });
 
   it("supports register, sign in and logout end to end", async () => {
-    vi.mocked(api.fetchData).mockResolvedValue({ data: [] } as never);
+    vi.mocked(fetchKevCatalog).mockResolvedValue({ catalogVersion: "test", dateReleased: "", vulnerabilities: [], rejected: 0 });
     renderWithProviders(<App />, { route: "/register" });
 
     fireEvent.change(screen.getByLabelText("Username"), { target: { value: "ramez" } });
